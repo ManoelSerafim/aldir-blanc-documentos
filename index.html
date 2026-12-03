@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checklist de Documentos — Edital (Item 19)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --ok-border: #bbf7d0;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --warn-border: #fde68a;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --danger-border: #fecaca;
+      --code-bg: #f1f5f9;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+
+    thead {
+      background: var(--surface-muted);
+      border-bottom: 2px solid var(--border);
+    }
+
+    th {
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      vertical-align: middle;
+    }
+
+    th.col-num,
+    td.col-num {
+      width: 52px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    th.col-item {
+      width: 24%;
+    }
+
+    th.col-obs {
+      width: 34%;
+    }
+
+    th.col-status {
+      width: 36%;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.12s ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #fafcff;
+    }
+
+    td {
+      padding: 16px;
+      vertical-align: top;
+    }
+
+    .item-title {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: break-word;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.85em;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      word-break: break-all;
+    }
+
+    .status-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .person-status {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+    }
+
+    .person-status.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .person-status.ok code {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .person-status.danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .person-status.danger code {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .badge-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .badge-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    footer {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 14px 10px 32px;
+      }
+
+      header {
+        padding: 18px 16px;
+      }
+
+      .card {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+      }
+
+      table,
+      thead,
+      tbody,
+      th,
+      td,
+      tr {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        margin-bottom: 14px;
+        padding: 14px 16px;
+      }
+
+      tbody tr:hover {
+        background: var(--surface);
+      }
+
+      td,
+      td.col-num {
+        width: 100%;
+        text-align: left;
+        padding: 6px 0;
+        border: none;
+      }
+
+      td.col-num {
+        color: var(--accent);
+        font-size: 0.85rem;
+        padding-bottom: 2px;
+      }
+
+      td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+        margin-bottom: 3px;
+      }
+
+      td.col-num::before {
+        display: inline;
+        margin-right: 6px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      header,
+      .card {
+        box-shadow: none;
+        border-color: #cbd5e1;
+      }
+
+      a {
+        color: #0f172a;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Documentos de Habilitação — Item 19 do Edital</h1>
+      <p class="subtitle">Currais Novos/RN — Acompanhamento: Jaiula e Manoel</p>
+    </header>
+
+    <main class="card">
+      <table>
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th class="col-item">Item do Edital (Item 19)</th>
+            <th class="col-obs">Onde obter / observação</th>
+            <th class="col-status">Situação atual na pasta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-num" data-label="Item">1</td>
+            <td class="item-title" data-label="Item do Edital (Item 19)">RG e CPF (cópia/foto legível frente e verso)</td>
+            <td data-label="Onde obter / observação">Documento pessoal do proponente (se a CNH ou CIN tiver RG e CPF, vale confirmar se prefere mandar RG+CPF separados para não haver dúvida)</td>
+            <td data-label="Situação atual na pasta"><span class="badge badge-danger">Falta adicionar para ambos</span></td>
+          </tr>
+          <tr>
+            <td class="col-num" data-label="Item">2</td>
+            <td class="item-title" data-label="Item do Edital (Item 19)">Comprovante de residência emitido nos últimos 90 dias (+ Anexo IV se estiver em nome de terceiro)</td>
+            <td data-label="Onde obter / observação">Conta de luz, água, internet ou boleto emitido a partir de set/2026 no endereço de Currais Novos</td>
+            <td data-label="Situação atual na pasta">
+              <div class="status-block">
+                <div class="person-status ok">
+                  <strong>Jaiula:</strong> já temos <code>Comprovante_Residencia_Novembro_2026_Original.pdf</code> (<code>05/11/2026</code>) + <code>04_Anexo_IV_Residencia_Assinado.pdf</code>
+                </div>
+                <div class="person-status danger">
+                  <strong>Manoel:</strong> o boleto anterior (<code>07_Comprovante_Residencia_Internet.pdf</code>) é de <code>10/11/2025</code> (vencido — mais de 90 dias). Precisa de um comprovante recente (em nome próprio, ou em nome de terceiro + Anexo IV assinado — posso gerar o Anexo IV pronto para assinar se precisar)
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="col-num" data-label="Item">3</td>
+            <td class="item-title" data-label="Item do Edital (Item 19)">Certidão Negativa de Débito Municipal (Currais Novos)</td>
+            <td data-label="Onde obter / observação">Portal do Contribuinte em <a href="https://curraisnovos.rn.gov.br" target="_blank" rel="noopener noreferrer">https://curraisnovos.rn.gov.br</a> — se der erro/pendência cadastral: SEMFIN (Av. Cel. José Bezerra, 167, Centro, 7h–13h) ou <a href="mailto:tributos.pmcn@gmail.com"><code>tributos.pmcn@gmail.com</code></a> / WhatsApp <a href="https://wa.me/5584987616458" target="_blank" rel="noopener noreferrer">(84) 98761-6458</a> ou <a href="https://wa.me/5584987616488" target="_blank" rel="noopener noreferrer">98761-6488</a></td>
+            <td data-label="Situação atual na pasta"><span class="badge badge-warn">Emitir para ambos</span></td>
+          </tr>
+          <tr>
+            <td class="col-num" data-label="Item">4</td>
+            <td class="item-title" data-label="Item do Edital (Item 19)">Certidão Negativa Conjunta de Débitos Estaduais (SEFAZ/RN + PGE/RN)</td>
+            <td data-label="Onde obter / observação">UVT RN: <a href="https://uvt.set.rn.gov.br/#/services/certidao-negativa/emitir" target="_blank" rel="noopener noreferrer">https://uvt.set.rn.gov.br/#/services/certidao-negativa/emitir</a> (ou <a href="https://uvt2.set.rn.gov.br" target="_blank" rel="noopener noreferrer"><code>uvt2.set.rn.gov.br</code></a>) — emitir pelo CPF</td>
+            <td data-label="Situação atual na pasta"><span class="badge badge-warn">Emitir para ambos</span></td>
+          </tr>
+          <tr>
+            <td class="col-num" data-label="Item">5</td>
+            <td class="item-title" data-label="Item do Edital (Item 19)">Certidão Negativa Conjunta de Tributos e Contribuições Federais (Receita Federal / PGFN)</td>
+            <td data-label="Onde obter / observação"><a href="https://servicos.receitafederal.gov.br/" target="_blank" rel="noopener noreferrer">https://servicos.receitafederal.gov.br/</a> (opção Pessoa Física) ou <a href="https://www.gov.br/pt-br/servicos/emitir-certidao-de-regularidade-fiscal-cnd" target="_blank" rel="noopener noreferrer">https://www.gov.br/pt-br/servicos/emitir-certidao-de-regularidade-fiscal-cnd</a></td>
+            <td data-label="Situação atual na pasta"><span class="badge badge-warn">Emitir para ambos</span></td>
+          </tr>
+          <tr>
+            <td class="col-num" data-label="Item">6</td>
+            <td class="item-title" data-label="Item do Edital (Item 19)">Certidão Negativa de Débitos Trabalhistas (CNDT)</td>
+            <td data-label="Onde obter / observação">TST: <a href="https://www.tst.jus.br/cndt" target="_blank" rel="noopener noreferrer">https://www.tst.jus.br/cndt</a> — emitir pelo CPF</td>
+            <td data-label="Situação atual na pasta"><span class="badge badge-warn">Emitir para ambos</span></td>
+          </tr>
+          <tr>
+            <td class="col-num" data-label="Item">7</td>
+            <td class="item-title" data-label="Item do Edital (Item 19)">Certidão de Regularidade Fiscal da Caixa (CRF/FGTS)</td>
+            <td data-label="Onde obter / observação"><a href="https://consulta-crf.caixa.gov.br/consultacrf/pages/consultaEmpregador.jsf" target="_blank" rel="noopener noreferrer">https://consulta-crf.caixa.gov.br/consultacrf/pages/consultaEmpregador.jsf</a> — como pessoa física normalmente não possui inscrição de empregador, o próprio item 19.g manda tirar um print da tela mostrando a tentativa de consulta e a mensagem de que não foi possível emitir</td>
+            <td data-label="Situação atual na pasta"><span class="badge badge-warn">Tirar print da tela para ambos</span></td>
+          </tr>
+          <tr>
+            <td class="col-num" data-label="Item">8</td>
+            <td class="item-title" data-label="Item do Edital (Item 19)">Certidão CEIS e CNEP (CGU)</td>
+            <td data-label="Onde obter / observação"><a href="https://certidoes.cgu.gov.br/" target="_blank" rel="noopener noreferrer">https://certidoes.cgu.gov.br/</a> — emitir a Certidão Negativa Correcional (Entes Privados) pelo CPF (ela já cobre CEIS e CNEP juntos em um único PDF)</td>
+            <td data-label="Situação atual na pasta"><span class="badge badge-warn">Emitir para ambos</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+
+    <footer>
+      Checklist de Documentos — Item 19 do Edital • Currais Novos/RN
+    </footer>
+  </div>
+</body>
+</html>

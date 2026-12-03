@@ -1,0 +1,10 @@
+.work/
+entregas/
+*.pdf
+*.doc
+*.docx
+*.jpg
+*.jpeg
+*.png
+.DS_Store
+Thumbs.db
