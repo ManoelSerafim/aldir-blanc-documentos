@@ -69,6 +69,41 @@
       font-size: 0.96rem;
     }
 
+    .summary-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .summary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .summary-pill strong {
+      font-weight: 700;
+    }
+
+    .summary-pill.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .summary-pill.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -130,6 +165,14 @@
 
     tbody tr:hover {
       background: #fafcff;
+    }
+
+    tbody tr.row-done {
+      background: #f0fdf4;
+    }
+
+    tbody tr.row-done:hover {
+      background: #ecfdf5;
     }
 
     td {
@@ -207,6 +250,12 @@
       font-size: 0.84rem;
       font-weight: 600;
       border: 1px solid transparent;
+    }
+
+    .badge-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
     }
 
     .badge-warn {
@@ -324,6 +373,12 @@
     <header>
       <h1>Documentos de Habilitação — Item 19 do Edital</h1>
       <p class="subtitle">Currais Novos/RN — Acompanhamento: Jaiula e Manoel</p>
+      <div class="summary-grid">
+        <span class="summary-pill ok"><strong>Progresso geral:</strong> 7 / 16 documentos na pasta</span>
+        <span class="summary-pill"><strong>Jaiula:</strong> 4 / 8 prontos (faltam itens 1, 4, 5 e 7)</span>
+        <span class="summary-pill warn"><strong>Manoel:</strong> 3 / 8 prontos (faltam itens 1, 2, 4, 5 e 7)</span>
+        <span class="summary-pill"><strong>Atualizado em:</strong> 03/12/2026</span>
+      </div>
     </header>
 
     <main class="card">
@@ -358,11 +413,21 @@
               </div>
             </td>
           </tr>
-          <tr>
+          <tr class="row-done">
             <td class="col-num" data-label="Item">3</td>
             <td class="item-title" data-label="Item do Edital (Item 19)">Certidão Negativa de Débito Municipal (Currais Novos)</td>
             <td data-label="Onde obter / observação">Portal do Contribuinte em <a href="https://curraisnovos.rn.gov.br" target="_blank" rel="noopener noreferrer">https://curraisnovos.rn.gov.br</a> — se der erro/pendência cadastral: SEMFIN (Av. Cel. José Bezerra, 167, Centro, 7h–13h) ou <a href="mailto:tributos.pmcn@gmail.com"><code>tributos.pmcn@gmail.com</code></a> / WhatsApp <a href="https://wa.me/5584987616458" target="_blank" rel="noopener noreferrer">(84) 98761-6458</a> ou <a href="https://wa.me/5584987616488" target="_blank" rel="noopener noreferrer">98761-6488</a></td>
-            <td data-label="Situação atual na pasta"><span class="badge badge-warn">Emitir para ambos</span></td>
+            <td data-label="Situação atual na pasta">
+              <div class="status-block">
+                <div><span class="badge badge-ok">Concluído para ambos</span></div>
+                <div class="person-status ok">
+                  <strong>Jaiula:</strong> Emitida em <code>03/12/2026</code> — válida por 60 dias (até <code>01/02/2027</code>), sem pendências.
+                </div>
+                <div class="person-status ok">
+                  <strong>Manoel:</strong> Emitida em <code>03/12/2026</code> — válida por 60 dias (até <code>01/02/2027</code>), sem pendências.
+                </div>
+              </div>
+            </td>
           </tr>
           <tr>
             <td class="col-num" data-label="Item">4</td>
@@ -376,11 +441,21 @@
             <td data-label="Onde obter / observação"><a href="https://servicos.receitafederal.gov.br/" target="_blank" rel="noopener noreferrer">https://servicos.receitafederal.gov.br/</a> (opção Pessoa Física) ou <a href="https://www.gov.br/pt-br/servicos/emitir-certidao-de-regularidade-fiscal-cnd" target="_blank" rel="noopener noreferrer">https://www.gov.br/pt-br/servicos/emitir-certidao-de-regularidade-fiscal-cnd</a></td>
             <td data-label="Situação atual na pasta"><span class="badge badge-warn">Emitir para ambos</span></td>
           </tr>
-          <tr>
+          <tr class="row-done">
             <td class="col-num" data-label="Item">6</td>
             <td class="item-title" data-label="Item do Edital (Item 19)">Certidão Negativa de Débitos Trabalhistas (CNDT)</td>
             <td data-label="Onde obter / observação">TST: <a href="https://www.tst.jus.br/cndt" target="_blank" rel="noopener noreferrer">https://www.tst.jus.br/cndt</a> — emitir pelo CPF</td>
-            <td data-label="Situação atual na pasta"><span class="badge badge-warn">Emitir para ambos</span></td>
+            <td data-label="Situação atual na pasta">
+              <div class="status-block">
+                <div><span class="badge badge-ok">Concluído para ambos</span></div>
+                <div class="person-status ok">
+                  <strong>Jaiula:</strong> Emitida em <code>03/12/2026</code> — válida até <code>01/06/2027</code> (180 dias, nada consta).
+                </div>
+                <div class="person-status ok">
+                  <strong>Manoel:</strong> Emitida em <code>03/12/2026</code> — válida até <code>01/06/2027</code> (180 dias, nada consta).
+                </div>
+              </div>
+            </td>
           </tr>
           <tr>
             <td class="col-num" data-label="Item">7</td>
@@ -388,18 +463,28 @@
             <td data-label="Onde obter / observação"><a href="https://consulta-crf.caixa.gov.br/consultacrf/pages/consultaEmpregador.jsf" target="_blank" rel="noopener noreferrer">https://consulta-crf.caixa.gov.br/consultacrf/pages/consultaEmpregador.jsf</a> — como pessoa física normalmente não possui inscrição de empregador, o próprio item 19.g manda tirar um print da tela mostrando a tentativa de consulta e a mensagem de que não foi possível emitir</td>
             <td data-label="Situação atual na pasta"><span class="badge badge-warn">Tirar print da tela para ambos</span></td>
           </tr>
-          <tr>
+          <tr class="row-done">
             <td class="col-num" data-label="Item">8</td>
             <td class="item-title" data-label="Item do Edital (Item 19)">Certidão CEIS e CNEP (CGU)</td>
             <td data-label="Onde obter / observação"><a href="https://certidoes.cgu.gov.br/" target="_blank" rel="noopener noreferrer">https://certidoes.cgu.gov.br/</a> — emitir a Certidão Negativa Correcional (Entes Privados) pelo CPF (ela já cobre CEIS e CNEP juntos em um único PDF)</td>
-            <td data-label="Situação atual na pasta"><span class="badge badge-warn">Emitir para ambos</span></td>
+            <td data-label="Situação atual na pasta">
+              <div class="status-block">
+                <div><span class="badge badge-ok">Concluído para ambos</span></div>
+                <div class="person-status ok">
+                  <strong>Jaiula:</strong> Certidão Negativa Correcional (Entes Privados — CEIS/CNEP) emitida em <code>03/12/2026</code> — válida até <code>02/01/2027</code> (nada consta).
+                </div>
+                <div class="person-status ok">
+                  <strong>Manoel:</strong> Certidão Negativa Correcional (Entes Privados — CEIS/CNEP) emitida em <code>03/12/2026</code> — válida até <code>02/01/2027</code> (nada consta).
+                </div>
+              </div>
+            </td>
           </tr>
         </tbody>
       </table>
     </main>
 
     <footer>
-      Checklist de Documentos — Item 19 do Edital • Currais Novos/RN
+      Checklist de Documentos — Item 19 do Edital • Currais Novos/RN • Atualizado em 03/12/2026
     </footer>
   </div>
 </body>
